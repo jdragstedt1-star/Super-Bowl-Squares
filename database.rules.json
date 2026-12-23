@@ -1,0 +1,21 @@
+{
+  "rules": {
+    ".read": true,
+    ".write": false,
+    "games": {
+      "$game": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.email === 'jdragstedt1@gmail.com'",
+        "squares": {
+          "$square": {
+            ".write": "(!data.exists() && newData.isString() && newData.val().length <= 40) || (auth != null && auth.token.email_verified == true && auth.token.email === 'jdragstedt1@gmail.com')"
+          }
+        }
+      }
+    },
+    "event": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email_verified == true && auth.token.email === 'jdragstedt1@gmail.com'"
+    }
+  }
+}
