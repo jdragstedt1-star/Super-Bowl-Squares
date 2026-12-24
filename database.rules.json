@@ -8,7 +8,7 @@
         ".write": "auth != null && auth.token.email_verified == true && auth.token.email === 'jdragstedt1@gmail.com'",
         "squares": {
           "$square": {
-            ".write": "(!data.exists() && newData.isString() && newData.val().length <= 40) || (auth != null && auth.token.email_verified == true && auth.token.email === 'jdragstedt1@gmail.com')"
+            ".write": "(auth != null && auth.token.firebase.sign_in_provider == 'anonymous' && ((!data.exists() && newData.child('name').isString() && newData.child('name').val().length <= 40 && newData.child('uid').val() == auth.uid) || (data.child('uid').val() == auth.uid && !newData.exists()))) || (auth != null && auth.token.email_verified == true && auth.token.email === 'jdragstedt1@gmail.com')"
           }
         }
       }
